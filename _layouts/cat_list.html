@@ -28,16 +28,16 @@ layout: default
 
   <p class="summary-p">{{ page.summary }}</p>
 
+  <div class="ad-slot">
+    {% include ad.html %}
+  </div>
+
   {% if page.level == 'sg' %}
   <div class="chip-row">
     {% for d in page.dongList %}<a class="chip" href="{% if d.hub %}/cat/{{ page.catSlug }}/{{ page.doShort | uri_escape }}/{{ page.sgSlug | uri_escape }}/{{ d.name | uri_escape }}/{% else %}/region/{{ page.doShort | uri_escape }}/{{ page.sgSlug | uri_escape }}/{{ d.name | uri_escape }}/{% endif %}">{{ d.label }}<em>{{ d.count }}</em></a>
     {% endfor %}
   </div>
   {% endif %}
-
-  <div class="ad-slot">
-    {% include ad.html %}
-  </div>
 
   {% if page.truncated %}
   <div class="info-box">시설이 많아 동·이름순 상위 {{ page.items.size }}곳만 표시합니다. <a href="/search/?q={{ page.sigungu | uri_escape }}%20{{ page.catLabel | uri_escape }}" style="font-weight:700;">검색으로 찾아보기 →</a></div>

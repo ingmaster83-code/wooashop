@@ -22,13 +22,13 @@ layout: default
 
   <p class="summary-p">{{ page.summary }}</p>
 
+  <div class="ad-slot">
+    {% include ad.html %}
+  </div>
+
   <div class="chip-row">
     {% for g in page.groups %}<a class="chip" href="#cat-{{ g.slug }}">{{ g.icon }} {{ g.label }}<em>{{ g.count }}</em></a>
     {% endfor %}
-  </div>
-
-  <div class="ad-slot">
-    {% include ad.html %}
   </div>
 
   {% for g in page.groups %}
